@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FastAPI Posts &amp; Products</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div>
+          <h1>FastAPI Dashboard</h1>
+          <p class="subtitle">Manage posts and browse products from your local backend</p>
+        </div>
+        <div class="header-actions">
+          <span id="status-badge" class="status-badge checking">Checking API…</span>
+          <a
+            class="docs-link"
+            href="http://127.0.0.1:8000/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            API Docs ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="alert-banner" class="alert hidden" role="alert"></div>
+
+      <section class="grid">
+        <div class="card">
+          <h2 id="form-title">Create Post</h2>
+          <form id="post-form" novalidate>
+            <input type="hidden" id="post-id" />
+
+            <label for="title">Title</label>
+            <input
+              id="title"
+              name="title"
+              type="text"
+              placeholder="Enter post title"
+              required
+            />
+
+            <label for="content">Content</label>
+            <textarea
+              id="content"
+              name="content"
+              rows="4"
+              placeholder="Write post content..."
+              required
+            ></textarea>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="rating">Rating (optional)</label>
+                <input
+                  id="rating"
+                  name="rating"
+                  type="number"
+                  min="1"
+                  max="5"
+                  placeholder="1 - 5"
+                />
+              </div>
+
+              <label class="checkbox-label" for="published">
+                <input id="published" name="published" type="checkbox" checked />
+                Published
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submit-btn" class="btn primary">
+                Add Post
+              </button>
+              <button type="button" id="cancel-btn" class="btn secondary hidden">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h2>Posts</h2>
+            <button type="button" id="refresh-btn" class="btn secondary small">
+              Refresh
+            </button>
+          </div>
+          <div id="posts-list" class="posts-list">
+            <p class="empty-state">Loading posts…</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card products-card">
+        <div class="section-header">
+          <h2>Products</h2>
+          <span class="muted">From mockData.py</span>
+        </div>
+        <div id="products-list" class="products-grid">
+          <p class="empty-state">Loading products…</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
